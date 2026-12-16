@@ -1,0 +1,44 @@
+{
+  "name": "profeedwp",
+  "version": "1.7.1",
+  "description": "Display posts from LinkedIn Company and Showcase Pages in a customizable feed.",
+  "author": "accomplice",
+  "license": "GPL-2.0-or-later",
+  "main": "build/index.js",
+  "files": [
+    "build/**",
+    "src/**",
+    "assets/**",
+    "docs/**",
+    "vendor/**",
+    "includes/**",
+    "languages/**",
+    "*.php",
+    "readme.txt"
+  ],
+  "scripts": {
+    "test:admin-refresh": "node scripts/test-admin-refresh.cjs",
+    "test:cache": "php tests/feed-cache.php",
+    "test:errors": "node scripts/test-errors.cjs",
+    "test:patterns": "node scripts/test-patterns.cjs",
+    "test:rendering": "node scripts/test-rendering.cjs",
+    "test:rendering:browser": "node scripts/test-rendering-browser.cjs",
+    "test:typography": "node scripts/test-typography.cjs",
+    "build": "wp-scripts build --source-path=src/blocks --output-path=build/blocks --webpack-copy-php --blocks-manifest",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "bundle": "npm run build && npm run plugin-zip",
+    "start": "wp-scripts start --source-path=src/blocks --output-path=build/blocks --webpack-copy-php --blocks-manifest"
+  },
+  "devDependencies": {
+    "@wordpress/babel-preset-default": "^8.29.0",
+    "@wordpress/browserslist-config": "^6.29.0",
+    "@wordpress/scripts": "^30.22.0"
+  },
+  "dependencies": {
+    "swiper": "^11.2.10"
+  }
+}

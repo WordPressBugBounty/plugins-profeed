@@ -1,0 +1,249 @@
+// Editor styles for ProFeedWP block
+@import 'shared';
+@import 'themes/index';
+
+// The container toggle is available when WordPress renders a native Dimensions panel.
+.profeedwp-container-panel {
+  display: none;
+}
+
+[role='tabpanel']:has(> .profeedwp-theme-panel, > div > .profeedwp-theme-panel) {
+  display: flex;
+  flex-direction: column;
+  reading-flow: flex-visual;
+
+  > :has(> .profeedwp-theme-panel) {
+    display: contents;
+  }
+
+  .profeedwp-theme-panel {
+    order: -3;
+  }
+
+  &:has(> .dimensions-block-support-panel) {
+    .profeedwp-container-panel {
+      display: block;
+      order: -2;
+
+      &:has(button[aria-expanded='true']) {
+        padding-bottom: 0;
+      }
+    }
+
+    > .dimensions-block-support-panel {
+      order: -1;
+      border-block-start: 0;
+
+      // Preserve the native spacing menu and omit the extra panel title.
+      > .components-tools-panel-header {
+        justify-content: flex-end;
+
+        > h2 {
+          display: none;
+        }
+      }
+    }
+
+    &:not(:has(.profeedwp-container-panel button[aria-expanded='true'])) > .dimensions-block-support-panel {
+      display: none;
+    }
+  }
+}
+
+.profeedwp-theme-tile {
+  &:hover { filter: brightness(1.08); }
+
+  &:focus-visible {
+    outline: 2px solid var(--wp-admin-theme-color, #007cba);
+    outline-offset: 2px;
+  }
+}
+
+.profeedwp-theme-tile__badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff;
+  color: #343745;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.components-modal__frame.profeedwp-theme-dialog {
+  box-sizing: border-box;
+
+  @media (min-width: 600px) {
+    width: min(740px, calc(100% - 32px));
+  }
+}
+
+.profeedwp-theme-dialog__sample {
+  margin: 16px 0;
+
+  figcaption { margin-bottom: 6px; color: #50575e; font-weight: 600; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+}
+
+.profeedwp-theme-dialog__upgrade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #dcdcde;
+
+  p { margin: 0; }
+}
+
+// Keep the new preview cards interactive while navigation stays disabled.
+.profeedwp-feed .profeedwp-feed-post-link.profeedwp-flip-card {
+  pointer-events: auto;
+  &::after { display: none; }
+  .profeedwp-flip-link { pointer-events: none; }
+}
+
+// Editor-specific styles
+.profeedwp-feed {
+  // Disable link functionality in editor
+  .profeedwp-feed-post-link {
+    cursor: default !important;
+    pointer-events: none;
+    
+    // Add a subtle overlay to indicate it's a preview
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    // Remove hover effects in editor
+    &:hover .profeedwp-feed-post {
+      transform: none !important;
+      box-shadow: var(--lf-shadow-light) !important;
+      border-color: var(--lf-border-color) !important;
+      
+      &::before {
+        opacity: 0 !important;
+      }
+    }
+  }
+  
+  // Add a subtle border to editor preview
+  .profeedwp-feed-posts {
+    border: 1px dashed #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    position: relative;
+    
+    &::before {
+      content: 'Preview Mode - Links Disabled';
+      position: absolute;
+      top: -12px;
+      left: 10px;
+      background: #fff;
+      padding: 0 8px;
+      font-size: 11px;
+      color: #666;
+      font-weight: 500;
+    }
+  }
+}
+
+// Guard against stale theme classes in the editor wrapper. The active
+// data-theme value should decide ordering, especially after switching away
+// from the Social theme.
+.profeedwp-feed:not([data-theme="social"]) {
+  .profeedwp-feed-post {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profeedwp-feed-post-image {
+    order: 0;
+  }
+
+  .profeedwp-feed-post-content {
+    display: flex;
+    order: 1;
+  }
+
+  .profeedwp-feed-post-text,
+  .profeedwp-feed-post-meta {
+    order: initial;
+  }
+}
+
+// Hide scrollbar helper class in editor too
+.profeedwp-carousel--no-scrollbar {
+  scrollbar-width: none !important;
+}
+.profeedwp-carousel--no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+// Improve drag UX in editor
+.profeedwp-feed-posts.is-dragging {
+  user-select: none !important;
+}
+.profeedwp-feed-posts.is-dragging .profeedwp-feed-post-link {
+  pointer-events: none !important;
+}
+
+// Editor carousel scrollbar handling
+.profeedwp-editor-carousel {
+  display: flex;
+  gap: 0; // spacing handled by slide margins to mimic Swiper
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-right: var(--editor-peek, 40px);
+
+  .profeedwp-editor-slide {
+    // Stretch the card to the slide height, as Swiper does on the front end.
+    display: flex;
+    flex: 0 0 auto;
+    width: var(--editor-slide-width, calc((100% - (var(--columns-sm, 1) - 1) * var(--lf-grid-gap, 20px)) / var(--columns-sm, 1)));
+    max-width: 420px;
+    min-width: 240px;
+    margin-left: var(--lf-grid-gap, 20px);
+
+    > .profeedwp-feed-post-link {
+      width: 100%;
+    }
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    @media (min-width: 768px) {
+      width: var(--editor-slide-width, calc((100% - (var(--columns, 2) - 1) * var(--lf-grid-gap, 20px)) / var(--columns, 2)));
+    }
+
+    @media (min-width: 1024px) {
+      width: var(--editor-slide-width, calc((100% - (var(--columns-lg, 3) - 1) * var(--lf-grid-gap, 20px)) / var(--columns-lg, 3)));
+    }
+  }
+}
+
+// Remove previous min/max constraints that distorted gaps
+.profeedwp-editor-carousel[style*="gap"] > * {
+  min-width: 0;
+  max-width: none;
+}
